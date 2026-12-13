@@ -379,3 +379,11 @@ Built as part of the **NiCST Machine Learning training series** (Tasks 4 – 6).
 - Libraries: Django, scikit-learn, statsmodels, pandas, NumPy, Chart.js, Bootstrap, Swagger UI.
 
 © 2026 Noura Maher Elamin. All rights reserved.
+
+---
+
+## Project status
+
+**Where this came from.** Coursework: Task 4 and Task 5 of a time-series course. The Django app, API and deployment files on top of the notebooks are personal work.
+
+**What I checked.** All Python sources compile and both notebooks parse; the Django app was not started and the live demo was not re-checked for this README.
