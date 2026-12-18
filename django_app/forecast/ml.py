@@ -46,7 +46,7 @@ def load_all(models_dir):
             log.warning("Could not load %s: %s", f.name, e)
             continue
         if b.get("sklearn_version") != sklearn.__version__:
-            log.warning("%s was trained with scikit-learn %s but %s is installed - re-run train_app_models.py",
+            log.warning("%s was trained with scikit-learn %s but %s is installed - re-run scripts/train_app_models.py",
                         f.name, b.get("sklearn_version"), sklearn.__version__)
         register(b)
     return list(_REG)
@@ -62,7 +62,7 @@ def cities():
 
 def get_bundle(slug=None):
     if not _REG:
-        raise RuntimeError("No trained model found - run `python train_app_models.py` first")
+        raise RuntimeError("No trained model found - run `python scripts/train_app_models.py` first")
     if slug is None:
         slug = "cairo" if "cairo" in _REG else next(iter(_REG))
     if slug not in _REG:

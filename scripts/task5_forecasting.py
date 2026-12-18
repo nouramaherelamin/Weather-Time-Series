@@ -1,8 +1,8 @@
 """
 Task 5 - Time-series preprocessing & forecasting (daily, 10 years): ARIMA / SARIMA(X) + bonus RNN/LSTM
-Run:  python task5_forecasting.py                 (everything; LSTM skipped if TensorFlow missing)
-      python task5_forecasting.py --skip-lstm
-      python task5_forecasting.py --skip-sarima   (only builds the model used by the Django app)
+Run:  python scripts/task5_forecasting.py                 (everything; LSTM skipped if TensorFlow missing)
+      python scripts/task5_forecasting.py --skip-lstm
+      python scripts/task5_forecasting.py --skip-sarima   (only builds the model used by the Django app)
 
 Why not SARIMA with m=365?  A seasonal period of 365 makes statsmodels' SARIMAX explode in memory/time.  The standard
 solution for long seasonal periods is "dynamic harmonic regression": model the yearly cycle with Fourier terms (exog)
@@ -10,6 +10,7 @@ and let ARIMA handle the remaining short-term dependence.  A true SARIMA(…)(P,
 """
 # %% Imports
 import json, sys, warnings
+from pathlib import Path
 import numpy as np, pandas as pd, joblib
 import matplotlib
 matplotlib.use("Agg")
@@ -20,6 +21,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import Ridge
 from sklearn.ensemble import GradientBoostingRegressor
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from config import *
 
 warnings.filterwarnings("ignore")

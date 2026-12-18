@@ -1,10 +1,10 @@
 """
 Builds the model bundles used by the Django web app (one .joblib per city, 3 models x 7 horizons each).
 
-    python train_app_models.py                       # all cities in config.CITIES (Cairo reuses Task 4's data)
-    python train_app_models.py --cities aswan        # only the listed cities (comma separated)
-    python train_app_models.py --fast                # smaller models (quick smoke test)
-    python train_app_models.py --refresh             # re-download the data
+    python scripts/train_app_models.py                       # all cities in config.CITIES (Cairo reuses Task 4's data)
+    python scripts/train_app_models.py --cities aswan        # only the listed cities (comma separated)
+    python scripts/train_app_models.py --fast                # smaller models (quick smoke test)
+    python scripts/train_app_models.py --refresh             # re-download the data
 
 Run Task 4 first (it creates data/weather_clean.csv for Cairo). Other cities are downloaded once (10 API calls each)
 and cached in data/cities/<city>/raw/, so if the download stops (rate limit / no internet) just run the command again.
@@ -13,11 +13,15 @@ import argparse
 import re
 import sys
 from importlib import metadata
+from pathlib import Path
 
 import joblib
 import pandas as pd
 
-import config
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+import config  # noqa: E402
 
 sys.path.insert(0, str(config.BASE / "django_app"))
 from forecast import trainer  # noqa: E402
@@ -85,7 +89,7 @@ def main():
     if failed:
         print(f"\n!! Not finished: {', '.join(failed)}. Usually a temporary Open-Meteo rate limit or no internet.")
         print("   Years already downloaded are cached, so just retry in a few minutes:")
-        print(f"   python train_app_models.py --cities {','.join(failed)}")
+        print(f"   python scripts/train_app_models.py --cities {','.join(failed)}")
         sys.exit(1)
     print("\nDone. Verify with:  cd django_app && python manage.py check_model")
 

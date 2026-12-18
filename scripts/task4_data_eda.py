@@ -1,7 +1,7 @@
 """
 Task 4 - Weather API + Time-Series EDA  (10 years, Cairo)
-Run:  python task4_data_eda.py            (uses cached raw chunks if present)
-      python task4_data_eda.py --refresh  (re-download everything)
+Run:  python scripts/task4_data_eda.py            (uses cached raw chunks if present)
+      python scripts/task4_data_eda.py --refresh  (re-download everything)
 Data: hourly records pulled in yearly chunks (raw saved), cleaned, then aggregated to DAILY for analysis/modelling.
 Cells are marked with '# %%' so it also works as a notebook in VS Code / Jupytext.
 """
@@ -13,6 +13,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import seaborn as sns
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from config import *
 
 warnings.filterwarnings("ignore")

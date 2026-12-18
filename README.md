@@ -47,9 +47,9 @@ The repository connects three cohesive stages:
 
 | Stage | Scope | Primary Artifacts |
 | :--- | :--- | :--- |
-| **Stage 1 — Data Ingestion & EDA (Task 4)** | Fetches 10 years of hourly UTC weather data from the Open-Meteo Archive API in cached yearly chunks, cleans anomalies and outliers, aggregates to daily granularity, and analyzes trend, seasonality, decomposition, and stationarity. | `Task4_Weather_API_EDA.ipynb`, `task4_data_eda.py`, `outputs/summary_task4.md` |
-| **Stage 2 — Statistical & Deep Time-Series Forecasting (Task 5)** | Applies strict chronological splitting (last 90 days hold-out), ADF/KPSS stationarity diagnostics, ARIMAX with yearly Fourier terms, monthly SARIMA, walk-forward validation, baselines, and optional RNN/LSTM models. | `Task5_Time_Series_Forecasting.ipynb`, `task5_forecasting.py`, `outputs/conclusion_task5.md` |
-| **Stage 3 — Production ML Web App & API (Atmos)** | Trains 63 direct multi-horizon scikit-learn models (3 model families × 7 horizons × 3 cities) and serves them via a stateless Django application with interactive forecasting, explainability, climate insights, CSV batch inference, and OpenAPI 3 / Swagger UI documentation. | `train_app_models.py`, `django_app/` |
+| **Stage 1 — Data Ingestion & EDA (Task 4)** | Fetches 10 years of hourly UTC weather data from the Open-Meteo Archive API in cached yearly chunks, cleans anomalies and outliers, aggregates to daily granularity, and analyzes trend, seasonality, decomposition, and stationarity. | `notebooks/Task4_Weather_API_EDA.ipynb`, `scripts/task4_data_eda.py`, `outputs/summary_task4.md` |
+| **Stage 2 — Statistical & Deep Time-Series Forecasting (Task 5)** | Applies strict chronological splitting (last 90 days hold-out), ADF/KPSS stationarity diagnostics, ARIMAX with yearly Fourier terms, monthly SARIMA, walk-forward validation, baselines, and optional RNN/LSTM models. | `notebooks/Task5_Time_Series_Forecasting.ipynb`, `scripts/task5_forecasting.py`, `outputs/conclusion_task5.md` |
+| **Stage 3 — Production ML Web App & API (Atmos)** | Trains 63 direct multi-horizon scikit-learn models (3 model families × 7 horizons × 3 cities) and serves them via a stateless Django application with interactive forecasting, explainability, climate insights, CSV batch inference, and OpenAPI 3 / Swagger UI documentation. | `scripts/train_app_models.py`, `django_app/` |
 
 ---
 
@@ -93,9 +93,33 @@ This project addresses four concrete objectives:
 
 ## Analytical Outputs & Visual Documentation
 
-The repository includes genuine analytical charts generated directly by the Task 4 (EDA) and Task 5 (Forecasting) pipelines in `outputs/`.
+### Live Application Screenshots
 
-> **Note on Live Web UI Screenshots:** Live browser screenshots of the running Django interface could not be captured in this environment because local Python execution is restricted inside the sandbox and Chrome DevTools remote debugging was unavailable. No simulated mockups were created; the figures below are verified original outputs produced by the project's pipelines.
+Genuine screenshots captured from the running Atmos Django web application (`http://127.0.0.1:8000`):
+
+![Atmos Home Page and Forecast Input Form](docs/screenshots/home-page.png)
+
+*Main landing page displaying Cairo's 10-year model summary, day-1 hold-out MAE (0.64 °C), weather input form, and city-specific photographic backdrop.*
+
+![7-Day Forecast Outlook, Feature Attribution, and Session History](docs/screenshots/forecast-results.png)
+
+*7-day temperature forecast cards with 95% prediction intervals, interactive forecast vs. seasonal normal chart, "Why this prediction?" feature attribution chart, and stateless session history.*
+
+![Climate Insights Dashboard](docs/screenshots/climate-insights.png)
+
+*10-year Climate Insights dashboard displaying KPI cards, monthly temperature percentile bands, annual mean temperatures, and recent 365-day comparison.*
+
+![Developer API Playground with Live JSON Response](docs/screenshots/api-playground.png)
+
+*Interactive Developer API Playground showing live request parameters, auto-generated cURL/Python/JavaScript snippets, and a syntax-highlighted `200 OK` JSON response.*
+
+![Batch Prediction Interface](docs/screenshots/batch-prediction.png)
+
+*CSV batch prediction interface supporting up to 1,000 rows per upload with downloadable sample template.*
+
+![About Page and Multi-Horizon Model Accuracy](docs/screenshots/about-accuracy.png)
+
+*About page summarizing the methodology, day-1 hold-out accuracy metrics, and multi-horizon MAE comparison across ML models and baselines.*
 
 ### Time-Series Decomposition & Long-Term Trend (Task 4 — Cairo, 2016–2026)
 
@@ -148,11 +172,11 @@ Atmos separates offline data science workflows from online inference, and keeps 
 ```mermaid
 flowchart LR
     subgraph Offline["Offline Data & Training Pipeline"]
-        A[Open-Meteo Archive API<br/>10 yearly chunks] --> B[task4_data_eda.py<br/>Clean · Aggregate · EDA]
+        A[Open-Meteo Archive API<br/>10 yearly chunks] --> B[scripts/task4_data_eda.py<br/>Clean · Aggregate · EDA]
         B --> C[(data/weather_clean.csv<br/>& data/cities/*.csv)]
-        C --> D[task5_forecasting.py<br/>ARIMAX · SARIMA · Walk-Forward]
+        C --> D[scripts/task5_forecasting.py<br/>ARIMAX · SARIMA · Walk-Forward]
         D --> O[(outputs/<br/>Plots · Metrics · Summaries)]
-        C --> E[train_app_models.py<br/>3 models × 7 horizons × 3 cities]
+        C --> E[scripts/train_app_models.py<br/>3 models × 7 horizons × 3 cities]
         E --> F[(django_app/models/*.joblib)]
     end
 
@@ -177,13 +201,13 @@ flowchart LR
 
 ## How the System Works
 
-1. **Data Collection & Cleaning (`task4_data_eda.py`)**: Pulls hourly UTC readings (`temperature_2m`, `relative_humidity_2m`, `precipitation`, `wind_speed_10m`, `surface_pressure`, `cloud_cover`) in yearly chunks with retry/backoff and on-disk caching. Enforces a strict hourly index, interpolates gaps ≤ 6 h (seasonal-naive for longer gaps), aggregates to daily records (mean for continuous variables, sum for precipitation), and winsorizes rolling 31-day z-score outliers (`|z| > 3.5`).
-2. **Model Bundle Training (`train_app_models.py` + `forecast/trainer.py`)**: For each city in `config.CITIES`, constructs cyclical day-of-year features (`doy_sin`, `doy_cos`) alongside today's weather readings. Trains direct models for horizons `h = 1…7` using a chronological 90-day hold-out split with a strict leakage guard (`df.index < test_start - pd.Timedelta(days=h)`), computes hold-out MAE/RMSE/sMAPE and residual standard deviation, then refits on full data for production and saves `<city>.joblib`.
+1. **Data Collection & Cleaning (`scripts/task4_data_eda.py`)**: Pulls hourly UTC readings (`temperature_2m`, `relative_humidity_2m`, `precipitation`, `wind_speed_10m`, `surface_pressure`, `cloud_cover`) in yearly chunks with retry/backoff and on-disk caching. Enforces a strict hourly index, interpolates gaps ≤ 6 h (seasonal-naive for longer gaps), aggregates to daily records (mean for continuous variables, sum for precipitation), and winsorizes rolling 31-day z-score outliers (`|z| > 3.5`).
+2. **Model Bundle Training (`scripts/train_app_models.py` + `forecast/trainer.py`)**: For each city in `config.CITIES`, constructs cyclical day-of-year features (`doy_sin`, `doy_cos`) alongside today's weather readings. Trains direct models for horizons `h = 1…7` using a chronological 90-day hold-out split with a strict leakage guard (`df.index < test_start - pd.Timedelta(days=h)`), computes hold-out MAE/RMSE/sMAPE and residual standard deviation, then refits on full data for production and saves `<city>.joblib`.
 3. **Inference & Web Serving (`django_app/`)**:
    - **Web Form / API** validates inputs against `LIMITS` and invokes `ml.predict()`.
    - **95% Prediction Range** is computed as `prediction ± 1.96 × resid_std[h]`.
    - **Explainability** replaces each feature group with its training mean one at a time and measures the resulting delta on day-1 prediction.
-   - **Version Safety**: `train_app_models.py` pins `pandas`, `numpy`, `scikit-learn`, and `joblib` inside `django_app/requirements.txt` to match the exact versions used when pickling the bundles.
+   - **Version Safety**: `scripts/train_app_models.py` pins `pandas`, `numpy`, `scikit-learn`, and `joblib` inside `django_app/requirements.txt` to match the exact versions used when pickling the bundles.
 
 ---
 
@@ -245,7 +269,7 @@ I designed, implemented, and verified this repository as its sole author, combin
 - **Coursework Foundation (NiCST Machine Learning Training Series — Tasks 4 & 5)**: Implemented the Open-Meteo data ingestion pipeline, hourly-to-daily cleaning and outlier winsorization, exploratory time-series analysis, ADF/KPSS stationarity workflow, ARIMAX + Fourier and monthly SARIMA models, walk-forward validation, and optional LSTM experiments.
 - **Independent End-to-End Application Engineering (Atmos Web Platform)**:
   - Architected the pure-Python ML serving and training core (`trainer.py`, `ml.py`, `validation.py`, `batchio.py`, `insights.py`, `openmeteo.py`, `openapi.py`) decoupled from Django.
-  - Built the multi-city direct forecasting pipeline (`train_app_models.py`) with zero-leakage chronological evaluation, 95% residual intervals, and single-feature perturbation explainability.
+  - Built the multi-city direct forecasting pipeline (`scripts/train_app_models.py`) with zero-leakage chronological evaluation, 95% residual intervals, and single-feature perturbation explainability.
   - Developed the stateless Django web application (`views.py`, `forms.py`, `context.py`, `ratelimit.py`), bilingual EN/AR (RTL) glassmorphic UI, interactive Chart.js dashboards, and live REST API playground with Swagger UI.
   - Engineered the 38-test automated verification suite (`test_logic.py`, `test_views.py`), model-parity management command (`check_model.py`), GitHub Actions CI workflow, Dockerfile, Docker Compose setup, and Render deployment blueprint.
 
@@ -257,21 +281,25 @@ I designed, implemented, and verified this repository as its sole author, combin
 Weather-Time-Series-main/
 ├── .github/workflows/ci.yml              # GitHub Actions CI (tests + Django system check)
 ├── config.py                             # Shared cities, date range, and file paths
-├── Task4_Weather_API_EDA.ipynb           # Task 4 notebook: API ingestion, cleaning, EDA
-├── Task5_Time_Series_Forecasting.ipynb   # Task 5 notebook: ARIMAX, SARIMA, walk-forward, LSTM
-├── task4_data_eda.py                     # Script equivalent of Task 4
-├── task5_forecasting.py                  # Script equivalent of Task 5
-├── train_app_models.py                   # Trains per-city .joblib bundles & pins app requirements
 ├── requirements.txt                      # Full environment dependencies (notebooks + app)
 ├── Dockerfile                            # Production container image (Python 3.12 + Gunicorn)
 ├── docker-compose.yml                    # Local containerized deployment
 ├── render.yaml                           # Render.com Blueprint deployment configuration
+├── notebooks/
+│   ├── Task4_Weather_API_EDA.ipynb       # Task 4 notebook: API ingestion, cleaning, EDA
+│   └── Task5_Time_Series_Forecasting.ipynb  # Task 5 notebook: ARIMAX, SARIMA, walk-forward, LSTM
+├── scripts/
+│   ├── task4_data_eda.py                 # Script equivalent of Task 4
+│   ├── task5_forecasting.py              # Script equivalent of Task 5
+│   └── train_app_models.py               # Trains per-city .joblib bundles & pins app requirements
 ├── data/                                 # Cleaned datasets, raw response, per-city CSVs
 │   ├── weather_clean.csv
 │   ├── weather_hourly_clean.csv
 │   ├── raw_openmeteo_response.json
 │   ├── task5_feature_model.joblib
 │   └── cities/                           # alexandria.csv, aswan.csv
+├── docs/
+│   └── screenshots/                      # Genuine screenshots of the running Django web app
 ├── outputs/                              # EDA & forecasting plots, CSV metrics, markdown reports
 └── django_app/
     ├── manage.py
@@ -330,16 +358,16 @@ Pre-trained model bundles (`cairo.joblib`, `alexandria.joblib`, `aswan.joblib`) 
 
 ```bash
 # Stage 1: Fetch/clean data and generate EDA outputs
-python task4_data_eda.py
+python scripts/task4_data_eda.py
 
 # Stage 2: Run statistical forecasting & diagnostics (add --skip-lstm if TensorFlow is not installed)
-python task5_forecasting.py --skip-lstm
+python scripts/task5_forecasting.py --skip-lstm
 
 # Stage 3: Train multi-city app model bundles
-python train_app_models.py
+python scripts/train_app_models.py
 ```
 
-Useful `train_app_models.py` flags:
+Useful `scripts/train_app_models.py` flags:
 - `--cities cairo,aswan` — train only specific cities
 - `--fast` — train smaller ensembles for a quick smoke test
 - `--refresh` — bypass cached raw chunks and re-download from Open-Meteo
@@ -473,12 +501,17 @@ DJANGO_DEBUG=0 DJANGO_SECRET_KEY="<strong-random-key>" gunicorn weather_site.wsg
 ---
 
 ## Author & Contact
+
 <div align="center">
-  
+
 **Noura Maher Elamin**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nouramaherelamin/)
+
 [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/nouramaherelamin)
+
+</div>
+
 ---
 
 ### Attribution & Copyright

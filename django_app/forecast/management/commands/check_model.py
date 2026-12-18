@@ -10,7 +10,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         if not ml.is_ready():
-            raise CommandError(f"No trained bundles found in {settings.MODELS_DIR}. Run `python train_app_models.py`.")
+            raise CommandError(f"No trained bundles found in {settings.MODELS_DIR}. Run `python scripts/train_app_models.py`.")
         bad = 0
         for c in ml.cities():
             b = ml.get_bundle(c["slug"])

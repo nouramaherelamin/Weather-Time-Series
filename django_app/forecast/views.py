@@ -54,7 +54,7 @@ def requires_model_api(view):
     @wraps(view)
     def wrapper(request, *a, **k):
         if not ml.is_ready():
-            return JsonResponse({"error": "No trained model found. Run `python train_app_models.py` first."}, status=503)
+            return JsonResponse({"error": "No trained model found. Run `python scripts/train_app_models.py` first."}, status=503)
         return view(request, *a, **k)
     return wrapper
 
