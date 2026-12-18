@@ -101,50 +101,86 @@ Genuine screenshots captured from the running Atmos Django web application (`htt
 
 *Main landing page displaying Cairo's 10-year model summary, day-1 hold-out MAE (0.64 °C), weather input form, and city-specific photographic backdrop.*
 
-![7-Day Forecast Outlook, Feature Attribution, and Session History](docs/screenshots/forecast-results.png)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>7-Day Forecast Outlook</strong><br><br>
+      <img src="docs/screenshots/forecast-results.png" width="100%" alt="7-Day Forecast Outlook"><br>
+      <sub>7-day temperature forecasts with 95% prediction intervals, seasonal comparisons, feature attribution, and session history.</sub>
+    </td>
+    <td align="center" width="50%">
+      <strong>Climate Insights Dashboard</strong><br><br>
+      <img src="docs/screenshots/climate-insights.png" width="100%" alt="Climate Insights Dashboard"><br>
+      <sub>10-year climate analytics with KPI cards, monthly temperature percentiles, annual means, and recent-year comparisons.</sub>
+    </td>
+  </tr>
+</table>
 
-*7-day temperature forecast cards with 95% prediction intervals, interactive forecast vs. seasonal normal chart, "Why this prediction?" feature attribution chart, and stateless session history.*
+<br>
 
-![Climate Insights Dashboard](docs/screenshots/climate-insights.png)
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <strong>Developer API Playground</strong><br><br>
+      <img src="docs/screenshots/api-playground.png" width="100%" alt="Developer API Playground"><br>
+      <sub>Interactive API testing with live parameters, generated code snippets, and JSON responses.</sub>
+    </td>
+    <td align="center" width="33%">
+      <strong>Batch Prediction</strong><br><br>
+      <img src="docs/screenshots/batch-prediction.png" width="100%" alt="Batch Prediction Interface"><br>
+      <sub>CSV batch predictions supporting up to 1,000 rows per upload with downloadable templates.</sub>
+    </td>
+    <td align="center" width="33%">
+      <strong>About & Model Accuracy</strong><br><br>
+      <img src="docs/screenshots/about-accuracy.png" width="100%" alt="About Page and Model Accuracy"><br>
+      <sub>Forecasting methodology, hold-out accuracy metrics, and multi-horizon model comparisons.</sub>
+    </td>
+  </tr>
+</table>
+---
 
-*10-year Climate Insights dashboard displaying KPI cards, monthly temperature percentile bands, annual mean temperatures, and recent 365-day comparison.*
+### Time-Series Analysis & Long-Term Trends
+*Task 4 — Cairo, 2016–2026*
 
-![Developer API Playground with Live JSON Response](docs/screenshots/api-playground.png)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Additive Seasonal Decomposition</strong><br><br>
+      <img src="outputs/06_decomposition.png" width="100%" alt="Additive Decomposition"><br>
+      <sub>365-day seasonal decomposition of daily mean temperature, revealing a seasonal strength of 0.90.</sub>
+    </td>
+    <td align="center" width="50%">
+      <strong>Long-Term Temperature Trend</strong><br><br>
+      <img src="outputs/04_long_term_trend.png" width="100%" alt="Long-Term Temperature Trend"><br>
+      <sub>Annual mean temperatures and 30-day deseasonalized anomaly trend (+1.62 °C per decade).</sub>
+    </td>
+  </tr>
+</table>
 
-*Interactive Developer API Playground showing live request parameters, auto-generated cURL/Python/JavaScript snippets, and a syntax-highlighted `200 OK` JSON response.*
+---
 
-![Batch Prediction Interface](docs/screenshots/batch-prediction.png)
+### Statistical Forecasting & Model Benchmarking
+*Task 5*
 
-*CSV batch prediction interface supporting up to 1,000 rows per upload with downloadable sample template.*
-
-![About Page and Multi-Horizon Model Accuracy](docs/screenshots/about-accuracy.png)
-
-*About page summarizing the methodology, day-1 hold-out accuracy metrics, and multi-horizon MAE comparison across ML models and baselines.*
-
-### Time-Series Decomposition & Long-Term Trend (Task 4 — Cairo, 2016–2026)
-
-![Additive Decomposition of Daily Mean Temperature](outputs/06_decomposition.png)
-
-*Additive seasonal decomposition (period = 365 days) of Cairo daily mean temperature across 10 years, showing a seasonal strength of 0.90.*
-
-![Long-Term Annual Mean and Deseasonalized Temperature Anomaly](outputs/04_long_term_trend.png)
-
-*Calendar-year mean temperatures and 30-day rolling deseasonalized anomaly trend (+1.62 °C per decade).*
-
-### Statistical Forecasting & Model Benchmarking (Task 5)
-
-![ARIMAX + Fourier 90-Day Forecast vs Actual](outputs/t5_forecast.png)
-
-*ARIMA(2, 1, 1) with yearly Fourier terms (K = 3) evaluated on the chronological 90-day hold-out set with 95% confidence intervals.*
-
-![Monthly SARIMA 24-Month Forecast](outputs/t5_monthly_sarima.png)
-
-*Monthly-mean SARIMA(1, 0, 1)(1, 1, 1, 12) evaluated on a 24-month hold-out period (MAE 0.873 °C, RMSE 1.154 °C).*
-
-![Held-Out Model Comparison](outputs/t5_model_comparison.png)
-
-*Held-out MAE (°C) comparison across one-step and 90-day multi-step statistical, ML, and baseline models.*
-
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <strong>ARIMAX + Fourier Forecast</strong><br><br>
+      <img src="outputs/t5_forecast.png" width="100%" alt="ARIMAX Fourier Forecast"><br>
+      <sub>90-day chronological hold-out forecast using ARIMA(2, 1, 1), yearly Fourier terms (K = 3), and 95% confidence intervals.</sub>
+    </td>
+    <td align="center" width="33%">
+      <strong>Monthly SARIMA Forecast</strong><br><br>
+      <img src="outputs/t5_monthly_sarima.png" width="100%" alt="Monthly SARIMA Forecast"><br>
+      <sub>24-month hold-out evaluation using seasonal SARIMA(1, 0, 1)(1, 1, 1, 12). MAE: 0.873 °C | RMSE: 1.154 °C.</sub>
+    </td>
+    <td align="center" width="33%">
+      <strong>Held-Out Model Comparison</strong><br><br>
+      <img src="outputs/t5_model_comparison.png" width="100%" alt="Held-Out Model Comparison"><br>
+      <sub>Held-out MAE comparison across statistical, machine learning, and baseline forecasting models.</sub>
+    </td>
+  </tr>
+</table>
 ---
 
 ## Technology Stack
